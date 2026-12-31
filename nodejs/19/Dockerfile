@@ -1,13 +1,15 @@
 FROM        --platform=$TARGETOS/$TARGETARCH node:19-bullseye-slim
 
+# Debian 11 is out of support; its packages (incl. security updates) now live on archive.debian.org
+RUN         sed -i -e 's#deb.debian.org#archive.debian.org#g' -e 's#security.debian.org#archive.debian.org#g' /etc/apt/sources.list
+
 LABEL       author="HyperBeats" maintainer="contact-hyperbeats@protonmail.com"
 
 RUN         apt update \
             && apt -y install ffmpeg iproute2 git sqlite3 libsqlite3-dev python3 python3-dev ca-certificates dnsutils tzdata zip tar curl build-essential libtool iputils-ping libnss3 tini \
             && useradd -m -d /home/container container
 
-RUN         npm install npm@9.8.1 typescript ts-node @types/node --location=global
-
+RUN         npm install --global npm@9.8.1 typescript ts-node @types/node
 
 USER        container
 ENV         USER=container HOME=/home/container

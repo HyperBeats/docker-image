@@ -1,7 +1,7 @@
-
 FROM        --platform=$TARGETOS/$TARGETARCH ubuntu:22.04
 
 LABEL       author="HyperBeats" maintainer="contact-hyperbeats@protonmail.com"
+
 
 ENV         DEBIAN_FRONTEND=noninteractive
 

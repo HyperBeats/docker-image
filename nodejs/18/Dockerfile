@@ -1,4 +1,4 @@
-FROM        --platform=$TARGETOS/$TARGETARCH node:18-bullseye-slim
+FROM        --platform=$TARGETOS/$TARGETARCH node:18-bookworm-slim
 
 LABEL       author="HyperBeats" maintainer="contact-hyperbeats@protonmail.com"
 
@@ -6,7 +6,7 @@ RUN         apt update \
             && apt -y install ffmpeg iproute2 git sqlite3 libsqlite3-dev python3 python3-dev ca-certificates dnsutils tzdata zip tar curl build-essential libtool iputils-ping libnss3 tini \
             && useradd -m -d /home/container container
 
-RUN         npm install npm@latest typescript ts-node @types/node --location=global
+RUN         npm install --global npm@9.8.1 typescript ts-node @types/node
 
 USER        container
 ENV         USER=container HOME=/home/container

@@ -1,20 +1,34 @@
-FROM        --platform=$TARGETOS/$TARGETARCH node:20-bullseye-slim
+FROM        node:20-trixie-slim
 
-LABEL       author="HyperBeats" maintainer="contact-hyperbeats@protonmail.com"
+RUN			apt-get update && apt-get install -y --no-install-recommends \
+	build-essential \
+	ca-certificates \
+	curl \
+	dnsutils \
+	ffmpeg \
+	git \
+	iproute2 \
+	iputils-ping \
+	libnss3 \
+	libsqlite3-dev \
+	libtool \
+	python3 \
+	python3-dev \
+	sqlite3 \
+	tar \
+	tini \
+	tzdata \
+	zip \
+	&& rm -rf /var/lib/apt/lists/*
 
-RUN         apt update \
-            && apt -y install ffmpeg iproute2 git sqlite3 libsqlite3-dev python3 python3-dev ca-certificates dnsutils tzdata zip tar curl build-essential libtool iputils-ping libnss3 tini \
-            && useradd -m -d /home/container container
+RUN       	npm install --global npm@11 typescript ts-node @types/node
 
-RUN         npm install npm@latest typescript ts-node @types/node --location=global
-
-USER        container
-ENV         USER=container HOME=/home/container
+ENV         USER=container
+ENV			HOME=/home/container
 WORKDIR     /home/container
 
-STOPSIGNAL SIGINT
+STOPSIGNAL	SIGINT
 
-COPY        --chown=container:container ./../entrypoint.sh /entrypoint.sh
-RUN         chmod +x /entrypoint.sh
-ENTRYPOINT    ["/usr/bin/tini", "-g", "--"]
-CMD         ["/entrypoint.sh"]
+COPY        --chown=root:root --chmod=755 ./../entrypoint.sh /entrypoint.sh
+ENTRYPOINT	["/usr/bin/tini", "-g", "--"]
+CMD			["/entrypoint.sh"]
