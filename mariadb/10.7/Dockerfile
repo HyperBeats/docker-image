@@ -3,7 +3,6 @@
 # -----------------------------------------------------
 FROM        --platform=$TARGETOS/$TARGETARCH mariadb:10.7
 
-LABEL       author="Michael Parker" maintainer="parker@pterodactyl.io"
 LABEL       author="HyperBeats" maintainer="contact-hyperbeats@protonmail.com"
 
 ENV         DEBIAN_FRONTEND noninteractive
